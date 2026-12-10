@@ -38,6 +38,111 @@
     .features-list li { padding: 6px 0; border-bottom: 1px solid var(--border); }
     footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
     footer h4 { color: var(--text); margin-bottom: 8px; font-size: 0.9rem; }
+    .faq-section, .cases-section {
+  margin-top: 56px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-top: 6px;
+  margin-bottom: 24px;
+}
+
+.faq-wrapper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.faq-main-toggle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-main-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.faq-main-toggle::after {
+  content: "+";
+  font-size: 1.5rem;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.faq-wrapper[open] .faq-main-toggle::after {
+  content: "−";
+}
+
+.faq-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: rgba(11, 15, 25, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.faq-item summary {
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.case-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.case-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.case-card h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.case-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 8px;
+}
   </style>
 </head>
 <body>
@@ -103,7 +208,58 @@
     </ul>
   </article>
 </section>
+<section id="casos-uso" class="cases-section">
+  <h2>Escenarios de aplicación en pymes y despachos (2026)</h2>
+  <p class="section-subtitle">Ejemplos operativos de cómo se reduce el trabajo previo antes de la revisión técnica.</p>
 
+  <div class="cases-grid">
+    <article class="case-card">
+      <span class="case-tag">2026 · Escenario Asesoría Laboral y Fiscal (12 empleados)</span>
+      <h3>Unificación de expedientes RGPD y Registro Horario</h3>
+      <p><strong>Situación previa:</strong> Recogida de datos por correos sueltos y hojas de cálculo sin versión final antes de cada auditoría interna.</p>
+      <p><strong>Con flujo LexiaOps:</strong> Estandarización de la entrada de datos y generación de borradores base listos para validación del titular del despacho.</p>
+    </article>
+
+    <article class="case-card">
+      <span class="case-tag">2026 · Escenario Pyme de Servicios B2B (28 empleados)</span>
+      <h3>Preparación documental y trazabilidad previa a VeriFactu</h3>
+      <p><strong>Situación previa:</strong> Procesos de facturación y rectificación documentados de forma dispersa entre administración y gestoría externa.</p>
+      <p><strong>Con flujo LexiaOps:</strong> Checklist técnico cerrado y protocolo interno documentado para revisión contable sin idas y venidas.</p>
+    </article>
+  </div>
+</section>
+<section id="faq" class="faq-section">
+  <details class="faq-wrapper">
+    <summary class="faq-main-toggle">Preguntas frecuentes sobre seguridad, responsabilidad y uso real</summary>
+    
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>¿Qué pasa con los datos confidenciales de mis clientes cuando genero un borrador?</summary>
+        <p>Los flujos están diseñados para trabajar con los datos mínimos necesarios para estructurar el borrador técnico. No necesitas subir bases de datos completas ni información bancaria sensible para generar la documentación base.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Si viene una inspección de trabajo o de Hacienda, ¿este documento me cubre por sí solo?</summary>
+        <p>Ningún software sustituye el cumplimiento real ni la revisión profesional. LexiaOps te entrega la estructura técnica y documental ordenada para que tu asesoría o responsable interno valide y cierre el expediente en una fracción del tiempo habitual.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>¿En qué se diferencia esto de pedirle un texto genérico a un chat de IA?</summary>
+        <p>Un chat genérico devuelve párrafos sueltos sin estructura de expediente ni consistencia entre documentos. Aquí sigues un flujo cerrado orientado a normativa española (RGPD, Registro Horario y VeriFactu) con checklists de control previos a la revisión.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>¿Cuánto tiempo real ahorra si ya tenemos plantillas antiguas en el despacho?</summary>
+        <p>Las plantillas antiguas suelen obligar a copiar, pegar y revisar manualmente cada campo disperso. El ahorro está en unificar la recogida inicial de datos y generar el borrador coherente desde el primer minuto sin arrastrar errores de expedientes anteriores.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>¿Hay permanencia si lo probamos durante un mes de carga alta?</summary>
+        <p>No. Dispones de 14 días de prueba gratuita y puedes cancelar la suscripción en cualquier momento antes de la siguiente renovación sin penalizaciones.</p>
+      </details>
+    </div>
+  </details>
+</section>
     <section id="suscripcion" class="pricing">
       <div class="badge">Licencia Empresarial Única</div>
       <h2>Plan Pyme Completo</h2>
