@@ -3,55 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LexiaOps | Automatización Documental y Cumplimiento Normativo B2B</title>
-  html {
-  scroll-behavior: smooth;
-}
-
-.card,
-.case-card,
-.faq-item,
-.pricing {
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.card:hover,
-.case-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 246, 0.55);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-}
-
-.btn {
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
-  background: linear-gradient(90deg, #3b82f6, #22d3ee);
-  z-index: 9999;
-  transition: width 0.1s linear;
-}
+  <title>LexiaOps | Automatización Documental y Cumplimiento Normativo B2B</title>  
 <style>
     :root {
       --bg: #0b0f19;
@@ -193,33 +145,7 @@
 }
   </style>
 </head>
-<div class="scroll-progress" id="scrollProgress"></div>
-<script>
-  const progressBar = document.getElementById("scrollProgress");
-  window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (progressBar) progressBar.style.width = `${pct}%`;
-  });
-
-  const targets = document.querySelectorAll("section, .card, .case-card");
-  targets.forEach((el) => el.classList.add("reveal"));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  targets.forEach((el) => observer.observe(el));
-</script>
+<div
 <body>
   <div class="container">
     <header>
@@ -359,3 +285,30 @@
   <p style="margin-top:8px;"><strong>4. Protección de datos y contacto:</strong> Para cualquier consulta operativa, incidencia técnica o solicitud de supresión de datos de contacto enviados voluntariamente por correo electrónico, puedes escribir a ruizterradas@gmail.com.</p>
 </footer>
 
+ class="scroll-progress" id="scrollProgress"></div>
+<script>
+  const progressBar = document.getElementById("scrollProgress");
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    if (progressBar) progressBar.style.width = `${pct}%`;
+  });
+
+  const targets = document.querySelectorAll("section, .card, .case-card");
+  targets.forEach((el) => el.classList.add("reveal"));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+</script>
